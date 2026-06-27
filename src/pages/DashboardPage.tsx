@@ -10,6 +10,7 @@ import {
   todaysExamen,
 } from '../state/selectors'
 import { SectionTitle, VerseBlock } from '../components/common/ui'
+import { CalendarCard } from '../components/dashboard/CalendarCard'
 import { ActionRow } from '../components/domain/ActionsSection'
 import { SunIcon, RefreshIcon, ChevronRightIcon, HeartIcon } from '../components/common/Icons'
 import { daysAgo, formatRelative } from '../lib/dates'
@@ -118,6 +119,9 @@ export function DashboardPage() {
           )
         })()}
       </div>
+
+      {/* Google Calendar (only when configured) */}
+      <CalendarCard />
 
       {/* Upcoming key dates */}
       {upcoming.length > 0 && (

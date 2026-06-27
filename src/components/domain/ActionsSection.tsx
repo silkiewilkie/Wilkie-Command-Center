@@ -1,14 +1,33 @@
 import { useState } from 'react'
-import type { DomainScope, NextAction } from '../../types'
+import type { DomainId, DomainScope, NextAction } from '../../types'
 import { useApp } from '../../state/AppContext'
 import { isOverdue } from '../../state/selectors'
 import { uid } from '../../lib/id'
 import { todayIso, formatDate } from '../../lib/dates'
-import { CheckIcon, PlusIcon, TrashIcon } from '../common/Icons'
+import { createTask } from '../../integrations/clickup'
+import { CheckIcon, PlusIcon, TrashIcon, LinkIcon } from '../common/Icons'
 
 export function ActionRow({ action }: { action: NextAction }) {
-  const { dispatch } = useApp()
+  const { data, dispatch } = useApp()
   const overdue = isOverdue(action)
+
+  const cfg = data.integrations.clickup
+  const listId =
+    action.domainId !== 'general' ? cfg?.domainListMap?.[action.domainId as DomainId] || cfg?.defaultListId : cfg?.defaultListId
+  const canSend = Boolean(cfg?.proxyUrl && listId)
+  const [sending, setSending] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle')
+
+  async function sendToClickUp() {
+    if (!cfg?.proxyUrl || !listId) return
+    setSending('sending')
+    try {
+      await createTask(cfg.proxyUrl, listId, action.title)
+      setSending('sent')
+    } catch {
+      setSending('error')
+    }
+  }
+
   return (
     <div className="flex items-center gap-3 py-2">
       <button
@@ -29,6 +48,16 @@ export function ActionRow({ action }: { action: NextAction }) {
           </p>
         )}
       </div>
+      {canSend && (
+        <button
+          onClick={sendToClickUp}
+          disabled={sending === 'sending' || sending === 'sent'}
+          className={`shrink-0 text-xs ${sending === 'sent' ? 'text-emerald-600' : sending === 'error' ? 'text-rose-600' : 'text-ink-muted/60 hover:text-ink'}`}
+          title="Send to ClickUp"
+        >
+          {sending === 'sent' ? '✓ Sent' : sending === 'sending' ? '…' : <LinkIcon className="h-4 w-4" />}
+        </button>
+      )}
       <button
         onClick={() => dispatch({ type: 'DELETE_ACTION', id: action.id })}
         className="text-ink-muted/50 hover:text-rose-600 shrink-0"

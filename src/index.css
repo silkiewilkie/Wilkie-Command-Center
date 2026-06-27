@@ -38,3 +38,24 @@
     @apply block text-sm font-medium text-ink-soft mb-1.5;
   }
 }
+
+/* Print: hide chrome, expand the entry to a clean printable sheet. */
+@media print {
+  nav,
+  aside,
+  header.sm\:hidden,
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #fff;
+  }
+  main {
+    max-width: 100% !important;
+    padding: 0 !important;
+  }
+  .card {
+    box-shadow: none !important;
+    border-color: #ddd !important;
+  }
+}

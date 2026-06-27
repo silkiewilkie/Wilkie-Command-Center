@@ -4,6 +4,7 @@ import type {
   DomainState,
   Foundation,
   Goal,
+  IntegrationsConfig,
   KeyDate,
   NextAction,
   ReviewEntry,
@@ -18,6 +19,7 @@ export type Action =
   | { type: 'SET_OWNER_NAME'; name: string }
   | { type: 'MARK_BACKUP' }
   | { type: 'UPDATE_FOUNDATION'; patch: Partial<Foundation> }
+  | { type: 'UPDATE_INTEGRATIONS'; patch: Partial<IntegrationsConfig> }
   | { type: 'UPDATE_DOMAIN'; domainId: DomainId; patch: Partial<DomainState> }
   | { type: 'ADD_GOAL'; goal: Goal }
   | { type: 'UPDATE_GOAL'; id: string; patch: Partial<Goal> }
@@ -50,6 +52,9 @@ export function reducer(state: AppData, action: Action): AppData {
 
     case 'UPDATE_FOUNDATION':
       return touch({ ...state, foundation: { ...state.foundation, ...action.patch } })
+
+    case 'UPDATE_INTEGRATIONS':
+      return touch({ ...state, integrations: { ...state.integrations, ...action.patch } })
 
     case 'UPDATE_DOMAIN': {
       const prev = state.domains[action.domainId] ?? {}

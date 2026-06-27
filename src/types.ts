@@ -11,7 +11,7 @@
 // readable even after the authored prompts are edited.
 // ============================================================================
 
-export type SchemaVersion = 1
+export type SchemaVersion = 2
 
 // ----------------------------- Cadence --------------------------------------
 
@@ -174,6 +174,23 @@ export interface AppData {
   reviews: ReviewEntry[]
   examenEntries: ExamenEntry[]
   keyDates: KeyDate[]
+  integrations: IntegrationsConfig
+}
+
+// ----------------------------- Integrations ---------------------------------
+
+// Non-secret configuration only. Secrets are never stored here:
+//  - the Google access token lives in sessionStorage (see integrations/googleCalendar)
+//  - the ClickUp personal token lives only in the Cloudflare Worker, never the client
+export interface IntegrationsConfig {
+  google?: {
+    clientId?: string
+  }
+  clickup?: {
+    proxyUrl?: string
+    defaultListId?: string
+    domainListMap?: Partial<Record<DomainId, string>>
+  }
 }
 
 // ----------------------------- Authored flows -------------------------------

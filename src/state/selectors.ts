@@ -120,6 +120,45 @@ export function upcomingDates(data: AppData, horizonDays = 90): UpcomingDate[] {
     .sort((a, b) => a.daysUntil - b.daysUntil)
 }
 
+export interface ScorePoint {
+  date: string // ISO date of the review
+  score: number // 1-5
+  periodLabel: string
+}
+
+/** Time-ordered series of a domain's 1-5 scores across all reviews. */
+export function domainScoreSeries(data: AppData, domainId: DomainId): ScorePoint[] {
+  return data.reviews
+    .filter((r) => r.domainScores && typeof r.domainScores[domainId] === 'number')
+    .map((r) => ({ date: r.date, score: r.domainScores![domainId] as number, periodLabel: r.periodLabel }))
+    .sort((a, b) => a.date.localeCompare(b.date))
+}
+
+export interface DomainTrend {
+  id: DomainId
+  series: ScorePoint[]
+  latest: number | null
+  previous: number | null
+  direction: 'up' | 'down' | 'flat' | null
+  average: number | null
+}
+
+export function domainTrend(data: AppData, domainId: DomainId): DomainTrend {
+  const series = domainScoreSeries(data, domainId)
+  const latest = series.length ? series[series.length - 1].score : null
+  const previous = series.length > 1 ? series[series.length - 2].score : null
+  let direction: DomainTrend['direction'] = null
+  if (latest !== null && previous !== null) {
+    direction = latest > previous ? 'up' : latest < previous ? 'down' : 'flat'
+  }
+  const average = series.length ? series.reduce((s, p) => s + p.score, 0) / series.length : null
+  return { id: domainId, series, latest, previous, direction, average }
+}
+
+export function allDomainTrends(data: AppData): DomainTrend[] {
+  return DOMAINS.map((d) => domainTrend(data, d.id))
+}
+
 /** Has the user written anything meaningful into the Foundation yet? */
 export function foundationStarted(data: AppData): boolean {
   const f = data.foundation

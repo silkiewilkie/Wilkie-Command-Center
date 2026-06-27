@@ -6,6 +6,9 @@ import type { DomainId } from '../types'
 import { PageHeader, SectionTitle, VerseBlock } from '../components/common/ui'
 import { GoalsSection } from '../components/domain/GoalsSection'
 import { ActionsSection } from '../components/domain/ActionsSection'
+import { ClickUpTasks } from '../components/domain/ClickUpTasks'
+import { Sparkline } from '../components/charts/Sparkline'
+import { domainScoreSeries } from '../state/selectors'
 import { formatRelative } from '../lib/dates'
 import { SunIcon } from '../components/common/Icons'
 
@@ -26,6 +29,7 @@ export function DomainDetailPage() {
 
   if (!def) return <Navigate to="/domains" replace />
   const accent = accentOf(def.accent)
+  const series = domainScoreSeries(data, def.id)
 
   const saveFocus = () => dispatch({ type: 'UPDATE_DOMAIN', domainId: def.id, patch: { currentFocus: focus.trim() } })
   const saveVision = () => dispatch({ type: 'UPDATE_DOMAIN', domainId: def.id, patch: { vision: vision.trim() } })
@@ -76,6 +80,19 @@ export function DomainDetailPage() {
         />
       </div>
 
+      {/* Trend */}
+      {series.length > 0 && (
+        <div className="card p-5 mt-4">
+          <div className="flex items-center justify-between">
+            <SectionTitle>Score trend</SectionTitle>
+            <Link to="/trends" className="text-sm text-gold hover:underline">
+              All trends
+            </Link>
+          </div>
+          <Sparkline series={series} width={280} height={56} />
+        </div>
+      )}
+
       {/* Goals */}
       <div className="card p-5 mt-4">
         <SectionTitle>Goals</SectionTitle>
@@ -87,6 +104,9 @@ export function DomainDetailPage() {
         <SectionTitle>Next actions</SectionTitle>
         <ActionsSection domainId={def.id} />
       </div>
+
+      {/* ClickUp tasks (only when configured) */}
+      <ClickUpTasks domainId={def.id} />
 
       {/* Reflection prompts */}
       <div className="card p-5 mt-4">

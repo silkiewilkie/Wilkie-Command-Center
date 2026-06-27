@@ -1,6 +1,16 @@
 import { NavLink, Outlet } from 'react-router-dom'
 import type { ReactNode } from 'react'
-import { HomeIcon, GridIcon, SunIcon, RefreshIcon, CompassIcon, HistoryIcon, CogIcon } from '../common/Icons'
+import {
+  HomeIcon,
+  GridIcon,
+  SunIcon,
+  RefreshIcon,
+  CompassIcon,
+  HistoryIcon,
+  CogIcon,
+  ChartIcon,
+  LinkIcon,
+} from '../common/Icons'
 
 interface NavItem {
   to: string
@@ -9,13 +19,26 @@ interface NavItem {
   end?: boolean
 }
 
+// Full navigation (desktop sidebar).
 const NAV: NavItem[] = [
   { to: '/', label: 'Dashboard', icon: HomeIcon, end: true },
   { to: '/domains', label: 'Domains', icon: GridIcon },
   { to: '/examen', label: 'Examen', icon: SunIcon },
   { to: '/review/weekly', label: 'Review', icon: RefreshIcon },
+  { to: '/trends', label: 'Trends', icon: ChartIcon },
   { to: '/foundation', label: 'Foundation', icon: CompassIcon },
   { to: '/history', label: 'History', icon: HistoryIcon },
+  { to: '/integrations', label: 'Integrations', icon: LinkIcon },
+  { to: '/data', label: 'Data & Backup', icon: CogIcon },
+]
+
+// Condensed bottom bar (mobile). "More" opens the full list.
+const BOTTOM: NavItem[] = [
+  { to: '/', label: 'Home', icon: HomeIcon, end: true },
+  { to: '/domains', label: 'Domains', icon: GridIcon },
+  { to: '/examen', label: 'Examen', icon: SunIcon },
+  { to: '/review/weekly', label: 'Review', icon: RefreshIcon },
+  { to: '/more', label: 'More', icon: GridIcon },
 ]
 
 export function AppShell() {
@@ -31,7 +54,6 @@ export function AppShell() {
           {NAV.map((item) => (
             <SideLink key={item.to} item={item} />
           ))}
-          <SideLink item={{ to: '/data', label: 'Data & Backup', icon: CogIcon }} />
         </nav>
       </aside>
 
@@ -47,12 +69,37 @@ export function AppShell() {
 
       {/* Mobile bottom nav */}
       <nav className="sm:hidden fixed bottom-0 inset-x-0 z-10 bg-white border-t border-parchment-deep safe-bottom">
-        <div className="grid grid-cols-6">
-          {NAV.map((item) => (
+        <div className="grid grid-cols-5">
+          {BOTTOM.map((item) => (
             <BottomLink key={item.to} item={item} />
           ))}
         </div>
       </nav>
+    </div>
+  )
+}
+
+// The "More" menu (mobile) — the secondary destinations.
+export function MorePage() {
+  const items = NAV.filter((n) => !['/', '/domains', '/examen', '/review/weekly'].includes(n.to))
+  return (
+    <div>
+      <h1 className="font-serif text-2xl text-ink mb-5">More</h1>
+      <div className="space-y-2">
+        {items.map((item) => {
+          const Icon = item.icon
+          return (
+            <NavLink
+              key={item.to}
+              to={item.to}
+              className="card flex items-center gap-3 px-4 py-3.5 hover:shadow-md transition-shadow"
+            >
+              <Icon className="h-5 w-5 text-ink-soft" />
+              <span className="text-ink font-medium">{item.label}</span>
+            </NavLink>
+          )
+        })}
+      </div>
     </div>
   )
 }

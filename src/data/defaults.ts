@@ -6,7 +6,8 @@ import type { AppData } from '../types'
 
 export function createDefaultData(nowIso: string): AppData {
   return {
-    schemaVersion: 1,
+    schemaVersion: 2,
+    integrations: {},
     meta: {
       createdAt: nowIso,
       updatedAt: nowIso,
