@@ -4,13 +4,13 @@ import type { AppData } from '../types'
 // migration step keyed by the version you are migrating FROM. Each step takes the
 // old document and returns the next version's shape.
 
-export const CURRENT_VERSION = 1
+export const CURRENT_VERSION = 2
 
 type Migration = (data: any) => any
 
 const migrations: Record<number, Migration> = {
-  // Example for the future:
-  // 1: (data) => ({ ...data, schemaVersion: 2, newField: [] }),
+  // v1 → v2: introduce the integrations config block.
+  1: (data) => ({ ...data, schemaVersion: 2, integrations: data.integrations ?? {} }),
 }
 
 /** Bring a possibly-old document up to the current schema version. */

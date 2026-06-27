@@ -1,6 +1,6 @@
 import { HashRouter, Routes, Route } from 'react-router-dom'
 import { AppProvider } from './state/AppContext'
-import { AppShell } from './components/layout/AppShell'
+import { AppShell, MorePage } from './components/layout/AppShell'
 import { DashboardPage } from './pages/DashboardPage'
 import { DomainsPage } from './pages/DomainsPage'
 import { DomainDetailPage } from './pages/DomainDetailPage'
@@ -9,6 +9,8 @@ import { ReviewPage } from './pages/ReviewPage'
 import { FoundationPage } from './pages/FoundationPage'
 import { HistoryPage } from './pages/HistoryPage'
 import { EntryDetailPage } from './pages/EntryDetailPage'
+import { TrendsPage } from './pages/TrendsPage'
+import { IntegrationsPage } from './pages/IntegrationsPage'
 import { DataPage } from './pages/DataPage'
 
 export function App() {
@@ -23,8 +25,11 @@ export function App() {
             <Route path="examen" element={<ExamenPage />} />
             <Route path="review/:cadence" element={<ReviewPage />} />
             <Route path="foundation" element={<FoundationPage />} />
+            <Route path="trends" element={<TrendsPage />} />
             <Route path="history" element={<HistoryPage />} />
             <Route path="history/:entryType/:id" element={<EntryDetailPage />} />
+            <Route path="integrations" element={<IntegrationsPage />} />
+            <Route path="more" element={<MorePage />} />
             <Route path="data" element={<DataPage />} />
             <Route path="*" element={<DashboardPage />} />
           </Route>

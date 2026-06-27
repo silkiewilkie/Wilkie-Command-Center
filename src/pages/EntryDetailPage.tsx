@@ -3,6 +3,8 @@ import { useApp } from '../state/AppContext'
 import { getFlow } from '../content/flows'
 import { DOMAIN_BY_ID } from '../content/domains'
 import { formatDate } from '../lib/dates'
+import { downloadEntryMarkdown } from '../lib/exportEntry'
+import { PrintIcon, DownloadIcon } from '../components/common/Icons'
 import type { DomainId, ExamenEntry, ReviewEntry } from '../types'
 
 export function EntryDetailPage() {
@@ -19,12 +21,22 @@ export function EntryDetailPage() {
 
   return (
     <div className="max-w-xl mx-auto">
-      <Link to="/history" className="text-sm text-ink-muted hover:text-ink">
+      <Link to="/history" className="text-sm text-ink-muted hover:text-ink no-print">
         ← History
       </Link>
-      <header className="mt-3 mb-6">
-        <h1 className="font-serif text-2xl text-ink">{title}</h1>
-        <p className="text-ink-muted text-sm mt-1">{formatDate(entry.date)}</p>
+      <header className="mt-3 mb-6 flex items-start justify-between gap-4">
+        <div>
+          <h1 className="font-serif text-2xl text-ink">{title}</h1>
+          <p className="text-ink-muted text-sm mt-1">{formatDate(entry.date)}</p>
+        </div>
+        <div className="flex gap-2 no-print">
+          <button className="btn-ghost" onClick={() => window.print()} title="Print or save as PDF">
+            <PrintIcon className="h-4 w-4" /> Print
+          </button>
+          <button className="btn-ghost" onClick={() => downloadEntryMarkdown(entry)} title="Download as Markdown">
+            <DownloadIcon className="h-4 w-4" />
+          </button>
+        </div>
       </header>
 
       {review && review.domainScores && Object.keys(review.domainScores).length > 0 && (

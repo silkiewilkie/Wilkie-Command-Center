@@ -45,6 +45,52 @@ content stays private; your personal data never leaves your browser regardless.
 The Vite `base` is set to `/Wilkie-Command-Center/` to match the Pages subpath.
 Change it in `vite.config.ts` if you use a custom domain.
 
+## Integrations (optional)
+
+Everything below is optional — the app is fully usable without any of it. Your
+personal data never leaves your browser; integrations only pull in outside data.
+
+### Trends & printable export (no setup)
+
+- **Trends** charts your 1–5 domain scores over time, drawn from your reviews.
+- On any saved entry (History → an entry) you can **Print** (use your browser's
+  "Save as PDF") or **Download Markdown** to keep or share a review.
+
+### Google Calendar (read-only, no backend)
+
+Shows your next two weeks on the dashboard. Runs entirely in your browser.
+
+1. In the [Google Cloud Console](https://console.cloud.google.com/), create a
+   project, enable the **Google Calendar API**, and configure the OAuth consent
+   screen (External; add yourself as a test user).
+2. Create an **OAuth client ID** of type **Web application**. Under *Authorized
+   JavaScript origins* add your app's origin, e.g. `https://silkiewilkie.github.io`
+   (and `http://localhost:5173` for local dev).
+3. Copy the Client ID into **Integrations → Google Calendar** in the app and
+   click **Connect**.
+
+The access token is stored only in your browser session; nothing is uploaded.
+
+### ClickUp (via a small Cloudflare Worker)
+
+ClickUp's API can't be called from a browser (no CORS), so a tiny free Worker
+fronts it and holds your token securely.
+
+1. Get a ClickUp **personal token** (ClickUp → Settings → Apps → API Token,
+   starts with `pk_`).
+2. Deploy the worker:
+   ```bash
+   cd worker
+   npx wrangler deploy
+   npx wrangler secret put CLICKUP_TOKEN     # paste your pk_... token
+   ```
+   Set `ALLOWED_ORIGIN` in `worker/wrangler.toml` to your app's origin first.
+3. In **Integrations → ClickUp**, paste the Worker URL, an optional default
+   list ID, and (optionally) map a ClickUp list ID to each domain. You can then
+   see a domain's ClickUp tasks and push local next-actions to ClickUp.
+
+Find a list ID from its ClickUp URL (`.../li/<listId>`) or the ClickUp API.
+
 ## Maintaining the content
 
 The pastoral content is plain data, easy to revise:

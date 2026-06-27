@@ -109,3 +109,38 @@ export const HeartIcon = ({ className }: IconProps) => (
     <path d="M12 21s-7-4.35-9.5-8.5C1 9.5 2.5 6 6 6c2 0 3.2 1.2 4 2.3C10.8 7.2 12 6 14 6c3.5 0 5 3.5 3.5 6.5C19 16.65 12 21 12 21Z" />
   </svg>
 )
+
+export const ChartIcon = ({ className }: IconProps) => (
+  <svg {...base(className)}>
+    <path d="M3 3v18h18" />
+    <path d="m7 14 3-4 3 3 4-6" />
+  </svg>
+)
+
+export const CalendarIcon = ({ className }: IconProps) => (
+  <svg {...base(className)}>
+    <rect x="3" y="4.5" width="18" height="16" rx="2" />
+    <path d="M3 9h18M8 2.5v4M16 2.5v4" />
+  </svg>
+)
+
+export const LinkIcon = ({ className }: IconProps) => (
+  <svg {...base(className)}>
+    <path d="M10 13a5 5 0 0 0 7 0l2-2a5 5 0 0 0-7-7l-1 1" />
+    <path d="M14 11a5 5 0 0 0-7 0l-2 2a5 5 0 0 0 7 7l1-1" />
+  </svg>
+)
+
+export const PrintIcon = ({ className }: IconProps) => (
+  <svg {...base(className)}>
+    <path d="M6 9V3h12v6" />
+    <rect x="6" y="13" width="12" height="8" />
+    <path d="M6 17H4a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2h-2" />
+  </svg>
+)
+
+export const DownloadIcon = ({ className }: IconProps) => (
+  <svg {...base(className)}>
+    <path d="M12 3v12M7 11l5 4 5-4M5 21h14" />
+  </svg>
+)
